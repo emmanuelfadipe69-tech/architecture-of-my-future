@@ -1,6 +1,8 @@
+
 /* =========================================
    THE ARCHITECTURE OF MY FUTURE
    FIELD NOTES 001
+   SECTION-SPECIFIC MOTION SYSTEM
 ========================================= */
 
 
@@ -46,10 +48,11 @@ const layerContent = {
 const layerButtons = document.querySelectorAll(".layer-button");
 const layerDetail = document.querySelector(".layer-detail");
 
+
 function renderLayer(key) {
   const data = layerContent[key];
 
-  if (!data) return;
+  if (!data || !layerDetail) return;
 
   layerButtons.forEach(button => {
     const isActive = button.dataset.layer === key;
@@ -65,6 +68,7 @@ function renderLayer(key) {
   document.querySelector("#detail-copy").textContent = data.copy;
 
   const tagsContainer = document.querySelector("#detail-tags");
+
   tagsContainer.replaceChildren();
 
   data.tags.forEach(tag => {
@@ -76,7 +80,6 @@ function renderLayer(key) {
   document.querySelector("#detail-symbol .symbol-core").textContent =
     data.index.slice(-2);
 
-  // Replay the detail transition.
   layerDetail.classList.remove("is-changing");
 
   requestAnimationFrame(() => {
@@ -90,7 +93,6 @@ layerButtons.forEach((button, index) => {
     renderLayer(button.dataset.layer);
   });
 
-  // Keyboard navigation for the layer tabs.
   button.addEventListener("keydown", event => {
     let nextIndex = index;
 
@@ -109,6 +111,7 @@ layerButtons.forEach((button, index) => {
     event.preventDefault();
 
     const nextButton = layerButtons[nextIndex];
+
     nextButton.focus();
     renderLayer(nextButton.dataset.layer);
   });
@@ -149,6 +152,7 @@ const systems = {
 
 const systemNodes = document.querySelectorAll(".system-node");
 
+
 systemNodes.forEach(button => {
   button.addEventListener("click", () => {
     const data = systems[button.dataset.system];
@@ -181,8 +185,9 @@ const allocation = {
 };
 
 const names = ["learning", "building", "exploring", "rest"];
-
 const totalTokens = 10;
+
+const allocationResult = document.querySelector(".allocation-result");
 
 
 function describeAllocation() {
@@ -203,7 +208,6 @@ function describeAllocation() {
   });
 
 
-  // Update button states.
   document.querySelectorAll(".stepper button").forEach(button => {
     const target = button.dataset.target;
     const change = Number(button.dataset.change);
@@ -266,6 +270,14 @@ function describeAllocation() {
   }
 
 
+  if (allocationResult) {
+    allocationResult.classList.remove("is-updating");
+
+    requestAnimationFrame(() => {
+      allocationResult.classList.add("is-updating");
+    });
+  }
+
   document.querySelector("#result-label").textContent = label;
   document.querySelector("#result-title").textContent = title;
   document.querySelector("#result-copy").textContent = copy;
@@ -314,27 +326,33 @@ const saveButton = document.querySelector("#save-brick");
 const noteInput = document.querySelector("#next-brick");
 const feedback = document.querySelector("#brick-feedback");
 
+let saveTimeout;
 
-saveButton.addEventListener("click", () => {
-  const note = noteInput.value.trim();
 
-  if (!note) {
+if (saveButton && noteInput && feedback) {
+  saveButton.addEventListener("click", () => {
+    const note = noteInput.value.trim();
+
+    if (!note) {
+      feedback.textContent =
+        "Add one small, specific action first. The next brick should be buildable.";
+
+      noteInput.focus();
+      return;
+    }
+
     feedback.textContent =
-      "Add one small, specific action first. The next brick should be buildable.";
+      `PINNED TO THIS SESSION: “${note}” — Keep it small enough to begin.`;
 
-    noteInput.focus();
-    return;
-  }
+    saveButton.classList.add("saved");
 
-  feedback.textContent =
-    `PINNED TO THIS SESSION: “${note}” — Keep it small enough to begin.`;
+    window.clearTimeout(saveTimeout);
 
-  saveButton.classList.add("saved");
-
-  window.setTimeout(() => {
-    saveButton.classList.remove("saved");
-  }, 900);
-});
+    saveTimeout = window.setTimeout(() => {
+      saveButton.classList.remove("saved");
+    }, 900);
+  });
+}
 
 
 /* -----------------------------------------
@@ -404,53 +422,101 @@ function prepareWordAnimations() {
 
 
 /* -----------------------------------------
-   06. SCROLL REVEAL SYSTEM
+   06. REPLAYABLE SECTION REVEALS
 ----------------------------------------- */
 
 function initialiseScrollReveals() {
-  const revealElements = document.querySelectorAll(
-    "[data-reveal], [data-word-reveal]"
-  );
-
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    revealElements.forEach(element => {
-      element.classList.add("is-visible", "word-revealed");
-    });
+  /*
+    Collect every element that has its own reveal
+    animation, including the larger section components.
 
-    document.querySelectorAll(".systems-map").forEach(map => {
-      map.classList.add("is-visible");
+    A Set prevents an element from being observed twice
+    when it has more than one matching selector.
+  */
+
+  const revealElements = new Set([
+    ...document.querySelectorAll(
+      "[data-reveal], [data-word-reveal]"
+    ),
+    ...document.querySelectorAll(
+      ".architecture-layout, .systems-map, .decision-console, .closing-section"
+    )
+  ]);
+
+
+  /*
+    If motion is disabled or IntersectionObserver
+    is unavailable, show everything immediately.
+  */
+
+  if (
+    reducedMotion ||
+    !("IntersectionObserver" in window)
+  ) {
+    revealElements.forEach(element => {
+      element.classList.add("is-visible");
+
+      if (element.matches("[data-word-reveal]")) {
+        element.classList.add("word-revealed");
+      }
     });
 
     return;
   }
 
 
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
+  /*
+    IMPORTANT CHANGE:
 
+    The old observer permanently stopped watching
+    elements after their first appearance.
+
+    This observer keeps watching them.
+
+    Enter viewport:
+      Add reveal classes and play the animation.
+
+    Leave viewport:
+      Remove reveal classes and reset the animation.
+
+    Return to viewport:
+      Add the classes again and replay the animation.
+  */
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
       const element = entry.target;
 
-      element.classList.add("is-visible");
-      element.classList.add("word-revealed");
-
-      if (element.classList.contains("systems-map")) {
+      if (entry.isIntersecting) {
         element.classList.add("is-visible");
-      }
 
-      currentObserver.unobserve(element);
+        if (element.matches("[data-word-reveal]")) {
+          element.classList.add("word-revealed");
+        }
+
+      } else {
+        element.classList.remove("is-visible");
+
+        if (element.matches("[data-word-reveal]")) {
+          element.classList.remove("word-revealed");
+        }
+      }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: "0px 0px -55px 0px"
+    threshold: 0.08,
+    rootMargin: "0px 0px -40px 0px"
   });
 
 
-  revealElements.forEach((element, index) => {
+  revealElements.forEach(element => {
+    /*
+      Keep the existing staggered reveal timing.
+    */
+
     const siblings = Array.from(element.parentElement.children);
     const siblingIndex = siblings.indexOf(element);
 
@@ -461,84 +527,66 @@ function initialiseScrollReveals() {
 
     observer.observe(element);
   });
-
-
-  // The systems map has its own assembly animation.
-  const systemsMap = document.querySelector(".systems-map");
-
-  if (systemsMap) {
-    const mapObserver = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-
-        systemsMap.classList.add("is-visible");
-        currentObserver.unobserve(systemsMap);
-      });
-    }, {
-      threshold: 0.18
-    });
-
-    mapObserver.observe(systemsMap);
-  }
 }
 
 
 /* -----------------------------------------
-   07. SCROLL PROGRESS + HERO DEPTH
+   07. HERO DEPTH / PARALLAX ONLY
 ----------------------------------------- */
 
-function initialiseScrollMotion() {
-  const progressBar = document.querySelector("#reading-progress-bar");
+function initialiseHeroDepth() {
+  /*
+    The reading progress bar has been removed.
+
+    There is no longer any scroll percentage
+    calculation or progress-bar width update.
+
+    The original hero parallax movement remains.
+  */
+
   const heroVisual = document.querySelector("[data-parallax]");
+  const hero = document.querySelector(".hero");
+
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
+  if (!heroVisual || !hero || reducedMotion) return;
+
   let ticking = false;
 
 
-  function updateScrollMotion() {
-    const scrollableHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
+  function updateHeroDepth() {
+    const heroHeight = hero.offsetHeight;
 
-    const progress = scrollableHeight > 0
-      ? window.scrollY / scrollableHeight
-      : 0;
+    const movement = Math.min(
+      Math.max(window.scrollY * 0.16, 0),
+      heroHeight * 0.22
+    );
 
-    progressBar.style.width = `${progress * 100}%`;
-
-
-    if (heroVisual && !reducedMotion) {
-      const heroHeight = document.querySelector(".hero").offsetHeight;
-
-      const movement = Math.min(
-        Math.max(window.scrollY * 0.16, 0),
-        heroHeight * 0.22
-      );
-
-      heroVisual.style.transform = `translate3d(0, ${movement}px, 0)`;
-    }
+    heroVisual.style.transform =
+      `translate3d(0, ${movement}px, 0)`;
 
     ticking = false;
   }
 
 
-  window.addEventListener("scroll", () => {
+  function requestHeroUpdate() {
     if (ticking) return;
 
     ticking = true;
-    window.requestAnimationFrame(updateScrollMotion);
-  }, { passive:true });
+
+    window.requestAnimationFrame(updateHeroDepth);
+  }
 
 
-  window.addEventListener("resize", () => {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(updateScrollMotion);
-    }
+  window.addEventListener("scroll", requestHeroUpdate, {
+    passive: true
   });
 
-  updateScrollMotion();
+  window.addEventListener("resize", requestHeroUpdate);
+
+  updateHeroDepth();
 }
 
 
@@ -547,13 +595,30 @@ function initialiseScrollMotion() {
 ----------------------------------------- */
 
 function initialiseExperience() {
+  /*
+    Prepare heading words before enabling
+    the animation-ready body class.
+  */
+
   prepareWordAnimations();
 
-  // Only hide reveal elements after the animation system is ready.
   document.body.classList.add("motion-ready");
 
+
+  /*
+    Initialise the replayable section animations.
+  */
+
   initialiseScrollReveals();
-  initialiseScrollMotion();
+
+
+  /*
+    Keep the original hero depth effect.
+    No scroll progress indicator is initialised.
+  */
+
+  initialiseHeroDepth();
+
 
   // Make the initial system node accessible.
   systemNodes.forEach(node => {
@@ -562,6 +627,7 @@ function initialiseExperience() {
       String(node.classList.contains("selected"))
     );
   });
+
 
   // Set initial tab keyboard focus.
   layerButtons.forEach(button => {

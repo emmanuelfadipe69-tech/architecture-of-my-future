@@ -10,6 +10,8 @@
 
   <title>The Architecture of My Future — Field Notes 001</title>
 
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23b9d8c8' stroke-width='1.5'%3E%3Cpath d='M7 9l5-2v18l-5-2z'/%3E%3Cpath d='M14 5l5-2v26l-5-2z'/%3E%3Cpath d='M21 11l5-2v14l-5-2z'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -26,8 +28,14 @@
 
   <!-- HEADER -->
   <header class="topbar">
+
     <a class="brand" href="#top" aria-label="Architecture of my future home">
-      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span class="brand-mark" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+
+      <img src="assets/images/architecture-mark.png" alt="" class="brand-logo" width="36" height="36">
+
       <span>FIELD NOTES <b>001</b></span>
     </a>
 
@@ -39,26 +47,35 @@
     </nav>
 
     <div class="topbar-actions">
+
       <button class="guide-trigger" id="start-guide" type="button">
-        GUIDED TOUR <span>↗</span>
+        GUIDED TOUR <span aria-hidden="true">↗</span>
       </button>
-      <span class="status"><span></span> IN PROGRESS</span>
+
+      <span class="status">
+        <span aria-hidden="true"></span>
+        IN PROGRESS
+      </span>
+
     </div>
+
   </header>
 
   <main id="top">
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
+
       <div class="hero-grid" aria-hidden="true"></div>
 
       <div class="hero-copy">
+
         <p class="eyebrow" data-reveal>
-          <span class="eyebrow-line"></span>
+          <span class="eyebrow-line" aria-hidden="true"></span>
           A PERSONAL SYSTEMS EXPLORATION
         </p>
 
-        <h1 data-word-reveal>
+        <h1 id="hero-title" data-word-reveal>
           The architecture<br>of <em>my future.</em>
         </h1>
 
@@ -68,27 +85,33 @@
         </p>
 
         <a class="scroll-cta" href="#blueprint" data-reveal>
-          ENTER THE BLUEPRINT <span>↓</span>
+          ENTER THE BLUEPRINT <span aria-hidden="true">↓</span>
         </a>
 
         <p class="hero-meta" data-reveal>
           07 SECTIONS · 4 BLUEPRINT LAYERS · 1 WORKING MODEL
         </p>
+
       </div>
 
-      <div class="hero-visual" data-parallax aria-label="Abstract architectural structure representing connected ideas">
+      <div class="hero-visual" data-parallax role="img"
+        aria-label="Abstract architectural structure representing connected ideas">
 
-        <div class="visual-label label-top">FIG. 001 / POSSIBILITY ENGINE</div>
+        <div class="visual-label label-top">
+          FIG. 001 / POSSIBILITY ENGINE
+        </div>
 
-        <div class="axis axis-x"></div>
-        <div class="axis axis-y"></div>
+        <div class="axis axis-x" aria-hidden="true"></div>
+        <div class="axis axis-y" aria-hidden="true"></div>
 
-        <div class="orbit orbit-a"></div>
-        <div class="orbit orbit-b"></div>
+        <div class="orbit orbit-a" aria-hidden="true"></div>
+        <div class="orbit orbit-b" aria-hidden="true"></div>
 
-        <div class="wire-cube">
+        <div class="wire-cube" aria-hidden="true">
+
           <span class="cube-face face-front"></span>
           <span class="cube-face face-back"></span>
+
           <span class="cube-edge e1"></span>
           <span class="cube-edge e2"></span>
           <span class="cube-edge e3"></span>
@@ -98,6 +121,7 @@
           <span class="cube-edge e7"></span>
           <span class="cube-edge e8"></span>
           <span class="cube-edge e9"></span>
+
         </div>
 
         <span class="visual-tag tag-a">CURIOSITY</span>
@@ -107,6 +131,7 @@
         <div class="visual-label label-bottom">
           NOT A FIXED PLAN — A LIVING MODEL
         </div>
+
       </div>
 
       <div class="hero-foot">
@@ -118,10 +143,11 @@
         <span>SCROLL TO EXPLORE</span>
         <i></i>
       </div>
+
     </section>
 
     <!-- 01: CENTRAL IDEA -->
-    <section class="manifesto section" id="blueprint">
+    <section class="manifesto section" id="blueprint" aria-labelledby="manifesto-title">
 
       <div class="section-kicker" data-reveal>
         01 <span>THE CENTRAL IDEA</span>
@@ -129,12 +155,13 @@
 
       <div class="manifesto-content">
 
-        <h2 data-word-reveal>
+        <h2 id="manifesto-title" data-word-reveal>
           Think in systems.<br>
           <em>Build in stages.</em>
         </h2>
 
         <div class="manifesto-text" data-reveal>
+
           <p>
             My mind is usually somewhere ahead: the company I might build, the technology I want to understand, the
             problems worth solving, and the person I need to become to make those things possible.
@@ -144,21 +171,25 @@
             This blueprint is a way to make that thinking visible. It is not a prediction or a promise. It is a model I
             can question.
           </p>
+
         </div>
 
       </div>
+
     </section>
 
     <!-- 02: BUILDING BLOCKS -->
-    <section class="blueprint-section section">
+    <section class="blueprint-section section" aria-labelledby="blueprint-title">
 
       <div class="section-kicker" data-reveal>
         02 <span>THE BUILDING BLOCKS</span>
       </div>
 
       <div class="section-head">
+
         <div>
-          <h2 data-word-reveal>
+
+          <h2 id="blueprint-title" data-word-reveal>
             A future needs<br>
             <em>an architecture.</em>
           </h2>
@@ -166,63 +197,86 @@
           <p data-reveal>
             Explore the layers. Change a foundation and see what it supports.
           </p>
+
         </div>
 
         <div class="micro-note" data-reveal>
-          SELECT A LAYER <span>↘</span>
+          SELECT A LAYER <span aria-hidden="true">↘</span>
         </div>
+
       </div>
 
       <div class="architecture-layout" data-reveal>
 
-        <div class="layer-list" role="tablist" aria-label="Blueprint layers">
+        <div class="layer-list" role="tablist" aria-label="Blueprint layers" aria-orientation="vertical">
 
-          <button class="layer-button active" data-layer="vision" role="tab" aria-selected="true" type="button">
+          <button class="layer-button active" id="layer-vision" data-layer="vision" role="tab" aria-selected="true"
+            aria-controls="layer-panel" tabindex="0" type="button">
             <span class="layer-number">01</span>
+
             <span>
               <b>Direction</b>
               <small>What am I trying to make possible?</small>
             </span>
-            <span class="layer-arrow">↗</span>
+
+            <span class="layer-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <button class="layer-button" data-layer="foundations" role="tab" aria-selected="false" type="button">
+          <button class="layer-button" id="layer-foundations" data-layer="foundations" role="tab" aria-selected="false"
+            aria-controls="layer-panel" tabindex="-1" type="button">
             <span class="layer-number">02</span>
+
             <span>
               <b>Foundations</b>
               <small>What must I understand?</small>
             </span>
-            <span class="layer-arrow">↗</span>
+
+            <span class="layer-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <button class="layer-button" data-layer="capabilities" role="tab" aria-selected="false" type="button">
+          <button class="layer-button" id="layer-capabilities" data-layer="capabilities" role="tab"
+            aria-selected="false" aria-controls="layer-panel" tabindex="-1" type="button">
             <span class="layer-number">03</span>
+
             <span>
               <b>Capabilities</b>
               <small>What must I be able to do?</small>
             </span>
-            <span class="layer-arrow">↗</span>
+
+            <span class="layer-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <button class="layer-button" data-layer="work" role="tab" aria-selected="false" type="button">
+          <button class="layer-button" id="layer-work" data-layer="work" role="tab" aria-selected="false"
+            aria-controls="layer-panel" tabindex="-1" type="button">
             <span class="layer-number">04</span>
+
             <span>
               <b>Proof of work</b>
               <small>What can I actually build?</small>
             </span>
-            <span class="layer-arrow">↗</span>
+
+            <span class="layer-arrow" aria-hidden="true">↗</span>
           </button>
 
         </div>
 
-        <div class="layer-detail" role="tabpanel" aria-live="polite">
+        <div class="layer-detail" id="layer-panel" role="tabpanel" aria-labelledby="layer-vision" tabindex="0"
+          aria-live="polite">
 
           <div class="detail-top">
-            <span id="detail-index">LAYER / 01</span>
-            <span class="detail-live"><i></i> ACTIVE MODEL</span>
+
+            <span id="detail-index">
+              LAYER / 01
+            </span>
+
+            <span class="detail-live">
+              <i aria-hidden="true"></i>
+              ACTIVE MODEL
+            </span>
+
           </div>
 
-          <div class="detail-symbol" id="detail-symbol">
+          <div class="detail-symbol" id="detail-symbol" aria-hidden="true">
             <span class="symbol-ring"></span>
             <span class="symbol-core">01</span>
           </div>
@@ -231,7 +285,9 @@
             THE NORTH STAR
           </p>
 
-          <h3 id="detail-title">Build things that matter.</h3>
+          <h3 id="detail-title">
+            Build things that matter.
+          </h3>
 
           <p id="detail-copy">
             I am drawn to the space where engineering, computing, and real human problems meet. The goal is not to
@@ -245,19 +301,23 @@
           </div>
 
         </div>
+
       </div>
+
     </section>
 
     <!-- 03: CONNECTED SYSTEMS -->
-    <section class="systems-section section" id="systems">
+    <section class="systems-section section" id="systems" aria-labelledby="systems-title">
 
       <div class="section-kicker" data-reveal>
         03 <span>CONNECTED SYSTEMS / THE BIGGER PICTURE</span>
       </div>
 
       <div class="section-head">
+
         <div>
-          <h2 data-word-reveal>
+
+          <h2 id="systems-title" data-word-reveal>
             Nothing meaningful<br>
             <em>exists in isolation.</em>
           </h2>
@@ -265,11 +325,13 @@
           <p data-reveal>
             Explore the connections between the disciplines, capabilities, and outcomes that shape the larger system.
           </p>
+
         </div>
 
         <div class="micro-note" data-reveal>
-          SELECT A NODE <span>↘</span>
+          SELECT A NODE <span aria-hidden="true">↘</span>
         </div>
+
       </div>
 
       <div class="systems-layout" data-reveal>
@@ -286,32 +348,37 @@
 
           </svg>
 
-          <button class="system-node system-core active" data-system="core" type="button" aria-pressed="true">
-            <span class="node-orbit"></span>
+          <button class="system-node system-core active" data-system="core" type="button" aria-pressed="true"
+            aria-controls="system-readout">
+            <span class="node-orbit" aria-hidden="true"></span>
             <span class="node-number">00</span>
             <b>THE CORE</b>
             <small>Central idea</small>
           </button>
 
-          <button class="system-node system-engineering" data-system="engineering" type="button" aria-pressed="false">
+          <button class="system-node system-engineering" data-system="engineering" type="button" aria-pressed="false"
+            aria-controls="system-readout">
             <span class="node-number">01</span>
             <b>ENGINEERING</b>
             <small>Physical systems</small>
           </button>
 
-          <button class="system-node system-computing" data-system="computing" type="button" aria-pressed="false">
+          <button class="system-node system-computing" data-system="computing" type="button" aria-pressed="false"
+            aria-controls="system-readout">
             <span class="node-number">02</span>
             <b>COMPUTING</b>
             <small>Digital systems</small>
           </button>
 
-          <button class="system-node system-enterprise" data-system="enterprise" type="button" aria-pressed="false">
+          <button class="system-node system-enterprise" data-system="enterprise" type="button" aria-pressed="false"
+            aria-controls="system-readout">
             <span class="node-number">03</span>
             <b>ENTERPRISE</b>
-            <small>Products & teams</small>
+            <small>Products &amp; teams</small>
           </button>
 
-          <button class="system-node system-impact" data-system="impact" type="button" aria-pressed="false">
+          <button class="system-node system-impact" data-system="impact" type="button" aria-pressed="false"
+            aria-controls="system-readout">
             <span class="node-number">04</span>
             <b>IMPACT</b>
             <small>Real-world outcomes</small>
@@ -319,15 +386,19 @@
 
         </div>
 
-        <aside class="system-readout" aria-live="polite">
+        <aside class="system-readout" id="system-readout" aria-live="polite" aria-atomic="true">
 
-          <span class="readout-label">SYSTEM READOUT / ACTIVE NODE</span>
+          <span class="readout-label">
+            SYSTEM READOUT / ACTIVE NODE
+          </span>
 
           <div class="readout-index" id="system-readout-index">
             NODE / 00
           </div>
 
-          <h3 id="system-readout-label">The central idea</h3>
+          <h3 id="system-readout-label">
+            The central idea
+          </h3>
 
           <p id="system-readout-copy">
             The core is the reason the other disciplines connect: understanding problems, developing useful
@@ -336,25 +407,34 @@
           </p>
 
           <div class="readout-footer">
+
             <span>CONNECTION STATUS</span>
-            <span><i></i> LINKED</span>
+
+            <span>
+              <i aria-hidden="true"></i>
+              LINKED
+            </span>
+
           </div>
 
         </aside>
 
       </div>
+
     </section>
 
     <!-- 04: DECISION ENGINE -->
-    <section class="decisions-section section" id="decisions">
+    <section class="decisions-section section" id="decisions" aria-labelledby="decisions-title">
 
       <div class="section-kicker" data-reveal>
         04 <span>THE DECISION ENGINE / RESOURCE ALLOCATION</span>
       </div>
 
       <div class="section-head">
+
         <div>
-          <h2 data-word-reveal>
+
+          <h2 id="decisions-title" data-word-reveal>
             Intention needs<br>
             <em>allocation.</em>
           </h2>
@@ -363,11 +443,13 @@
             Time and attention are limited resources. Adjust the model and observe how different priorities change the
             overall strategy.
           </p>
+
         </div>
 
         <div class="micro-note" data-reveal>
-          10 AVAILABLE UNITS <span>↘</span>
+          10 AVAILABLE UNITS <span aria-hidden="true">↘</span>
         </div>
+
       </div>
 
       <p class="allocation-intro" data-reveal>
@@ -390,86 +472,128 @@
             Use the controls to explore different combinations.
           </p>
 
-          <div class="token-total">
+          <div class="token-total" aria-live="polite" aria-atomic="true">
             <span>TOTAL ALLOCATION</span>
             <strong id="token-total">10 / 10</strong>
           </div>
 
           <div class="allocation">
 
+            <!-- LEARNING -->
             <div class="allocation-row" data-category="learning">
+
               <div>
                 <span class="allocation-name">Learning</span>
                 <small>Knowledge and fundamentals</small>
               </div>
 
               <div class="stepper">
-                <button type="button" data-target="learning" data-change="-1"
-                  aria-label="Decrease learning allocation">−</button>
-                <strong id="learning-value">3</strong>
-                <button type="button" data-target="learning" data-change="1"
-                  aria-label="Increase learning allocation">+</button>
+
+                <button type="button" data-target="learning" data-change="-1" aria-label="Decrease learning allocation">
+                  −
+                </button>
+
+                <strong id="learning-value" aria-live="polite">3</strong>
+
+                <button type="button" data-target="learning" data-change="1" aria-label="Increase learning allocation">
+                  +
+                </button>
+
               </div>
+
             </div>
 
-            <div class="meter">
+            <div class="meter" role="progressbar" aria-label="Learning allocation" aria-valuemin="0" aria-valuemax="10"
+              aria-valuenow="3" id="meter-track-learning">
               <span id="meter-learning"></span>
             </div>
 
+            <!-- BUILDING -->
             <div class="allocation-row" data-category="building">
+
               <div>
                 <span class="allocation-name">Building</span>
                 <small>Projects and practical work</small>
               </div>
 
               <div class="stepper">
-                <button type="button" data-target="building" data-change="-1"
-                  aria-label="Decrease building allocation">−</button>
-                <strong id="building-value">3</strong>
-                <button type="button" data-target="building" data-change="1"
-                  aria-label="Increase building allocation">+</button>
+
+                <button type="button" data-target="building" data-change="-1" aria-label="Decrease building allocation">
+                  −
+                </button>
+
+                <strong id="building-value" aria-live="polite">3</strong>
+
+                <button type="button" data-target="building" data-change="1" aria-label="Increase building allocation">
+                  +
+                </button>
+
               </div>
+
             </div>
 
-            <div class="meter">
+            <div class="meter" role="progressbar" aria-label="Building allocation" aria-valuemin="0" aria-valuemax="10"
+              aria-valuenow="3" id="meter-track-building">
               <span id="meter-building"></span>
             </div>
 
+            <!-- EXPLORING -->
             <div class="allocation-row" data-category="exploring">
+
               <div>
                 <span class="allocation-name">Exploring</span>
                 <small>Research and discovery</small>
               </div>
 
               <div class="stepper">
+
                 <button type="button" data-target="exploring" data-change="-1"
-                  aria-label="Decrease exploring allocation">−</button>
-                <strong id="exploring-value">2</strong>
+                  aria-label="Decrease exploring allocation">
+                  −
+                </button>
+
+                <strong id="exploring-value" aria-live="polite">2</strong>
+
                 <button type="button" data-target="exploring" data-change="1"
-                  aria-label="Increase exploring allocation">+</button>
+                  aria-label="Increase exploring allocation">
+                  +
+                </button>
+
               </div>
+
             </div>
 
-            <div class="meter">
+            <div class="meter" role="progressbar" aria-label="Exploring allocation" aria-valuemin="0" aria-valuemax="10"
+              aria-valuenow="2" id="meter-track-exploring">
               <span id="meter-exploring"></span>
             </div>
 
+            <!-- REST -->
             <div class="allocation-row" data-category="rest">
+
               <div>
                 <span class="allocation-name">Rest &amp; life</span>
                 <small>Recovery and personal time</small>
               </div>
 
               <div class="stepper">
-                <button type="button" data-target="rest" data-change="-1"
-                  aria-label="Decrease rest allocation">−</button>
-                <strong id="rest-value">2</strong>
-                <button type="button" data-target="rest" data-change="1"
-                  aria-label="Increase rest allocation">+</button>
+
+                <button type="button" data-target="rest" data-change="-1" aria-label="Decrease rest allocation">
+                  −
+                </button>
+
+                <strong id="rest-value" aria-live="polite">2</strong>
+
+                <button type="button" data-target="rest" data-change="1" aria-label="Increase rest allocation">
+                  +
+                </button>
+
               </div>
+
             </div>
 
-            <div class="meter">
+            <div class="meter" role="progressbar" aria-label="Rest and life allocation" aria-valuemin="0"
+              aria-valuemax="10" aria-valuenow="2" id="meter-track-rest">
               <span id="meter-rest"></span>
             </div>
 
@@ -507,11 +631,13 @@
             balanced plan can help you keep momentum without treating every week like a sprint.
           </p>
 
-          <div class="result-breakdown">
-            <span><i class="dot d-learning"></i>Learning</span>
-            <span><i class="dot d-building"></i>Building</span>
-            <span><i class="dot d-exploring"></i>Exploring</span>
-            <span><i class="dot d-rest"></i>Rest &amp; life</span>
+          <div class="result-breakdown" aria-label="Allocation categories">
+
+            <span><i class="dot d-learning" aria-hidden="true"></i>Learning</span>
+            <span><i class="dot d-building" aria-hidden="true"></i>Building</span>
+            <span><i class="dot d-exploring" aria-hidden="true"></i>Exploring</span>
+            <span><i class="dot d-rest" aria-hidden="true"></i>Rest &amp; life</span>
+
           </div>
 
           <div class="result-footer">
@@ -522,18 +648,21 @@
         </div>
 
       </div>
+
     </section>
 
     <!-- 05: TIME HORIZON -->
-    <section class="time-section section">
+    <section class="time-section section" aria-labelledby="time-title">
 
       <div class="section-kicker" data-reveal>
         05 <span>TIME HORIZON</span>
       </div>
 
       <div class="section-head">
+
         <div>
-          <h2 data-word-reveal>
+
+          <h2 id="time-title" data-word-reveal>
             Build in <em>seasons.</em>
           </h2>
 
@@ -541,15 +670,19 @@
             A long-term vision becomes less overwhelming when you think in stages. These are flexible chapters, not
             deadlines.
           </p>
+
         </div>
+
       </div>
 
       <div class="timeline">
 
+        <!-- NOW -->
         <article class="timeline-card" data-reveal>
 
           <span class="time-code">NOW / THE BASE</span>
-          <div class="time-line"></div>
+
+          <div class="time-line" aria-hidden="true"></div>
 
           <h3>Strengthen the base.</h3>
 
@@ -560,11 +693,12 @@
 
           <span class="time-tag">LEARN · TEST · REFLECT</span>
 
-          <button class="timeline-toggle" type="button" aria-expanded="false">
-            OPEN FIELD NOTE <span>＋</span>
+          <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-now-detail">
+            OPEN FIELD NOTE <span aria-hidden="true">＋</span>
           </button>
 
-          <div class="timeline-detail" hidden>
+          <div class="timeline-detail" id="timeline-now-detail" hidden>
+
             <p>
               <b>Working question:</b> What deserves attention before anything gets bigger?
             </p>
@@ -573,14 +707,17 @@
               <b>Useful evidence:</b> stronger fundamentals, small prototypes, honest feedback, and a clear record of
               what each attempt taught.
             </p>
+
           </div>
 
         </article>
 
+        <!-- NEXT -->
         <article class="timeline-card" data-reveal>
 
           <span class="time-code">NEXT / THE RANGE</span>
-          <div class="time-line"></div>
+
+          <div class="time-line" aria-hidden="true"></div>
 
           <h3>Expand capability.</h3>
 
@@ -591,11 +728,12 @@
 
           <span class="time-tag">CONNECT · COLLABORATE · IMPROVE</span>
 
-          <button class="timeline-toggle" type="button" aria-expanded="false">
-            OPEN FIELD NOTE <span>＋</span>
+          <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-next-detail">
+            OPEN FIELD NOTE <span aria-hidden="true">＋</span>
           </button>
 
-          <div class="timeline-detail" hidden>
+          <div class="timeline-detail" id="timeline-next-detail" hidden>
+
             <p>
               <b>Working question:</b> Which abilities become more powerful when combined?
             </p>
@@ -604,14 +742,17 @@
               <b>Useful evidence:</b> integrated projects, collaboration, user feedback, and a better understanding of
               how products and teams work.
             </p>
+
           </div>
 
         </article>
 
+        <!-- LATER -->
         <article class="timeline-card" data-reveal>
 
           <span class="time-code">LATER / THE IMPACT</span>
-          <div class="time-line"></div>
+
+          <div class="time-line" aria-hidden="true"></div>
 
           <h3>Build at greater scale.</h3>
 
@@ -622,11 +763,12 @@
 
           <span class="time-tag">CREATE · LEAD · CONTRIBUTE</span>
 
-          <button class="timeline-toggle" type="button" aria-expanded="false">
-            OPEN FIELD NOTE <span>＋</span>
+          <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-later-detail">
+            OPEN FIELD NOTE <span aria-hidden="true">＋</span>
           </button>
 
-          <div class="timeline-detail" hidden>
+          <div class="timeline-detail" id="timeline-later-detail" hidden>
+
             <p>
               <b>Working question:</b> What can be built with other people that could not be built alone?
             </p>
@@ -635,15 +777,17 @@
               <b>Useful evidence:</b> validated needs, dependable systems, a capable team, and products that continue
               to improve after launch.
             </p>
+
           </div>
 
         </article>
 
       </div>
+
     </section>
 
     <!-- 06: FIELD NOTES -->
-    <section class="notes-section section" id="field-notes">
+    <section class="notes-section section" id="field-notes" aria-labelledby="notes-title">
 
       <div class="section-kicker" data-reveal>
         06 <span>FIELD NOTES / WORKING QUESTIONS</span>
@@ -652,7 +796,8 @@
       <div class="section-head">
 
         <div>
-          <h2 data-word-reveal>
+
+          <h2 id="notes-title" data-word-reveal>
             Questions worth<br>
             <em>keeping open.</em>
           </h2>
@@ -660,10 +805,11 @@
           <p data-reveal>
             These are not achievements or finished conclusions. They are prompts that keep the blueprint honest.
           </p>
+
         </div>
 
         <div class="micro-note" data-reveal>
-          OPEN NOTES <span>↘</span>
+          OPEN NOTES <span aria-hidden="true">↘</span>
         </div>
 
       </div>
@@ -671,49 +817,56 @@
       <div class="field-note-grid">
 
         <details class="field-note" data-reveal>
+
           <summary>
             <span>NOTE / 001</span>
             <b>What is worth building?</b>
-            <i>＋</i>
+            <i aria-hidden="true">＋</i>
           </summary>
 
           <p>
             Start with a problem that exists outside the screen. Understand who experiences it, what they already do,
             and what would make a real difference.
           </p>
+
         </details>
 
         <details class="field-note" data-reveal>
+
           <summary>
             <span>NOTE / 002</span>
             <b>How should disciplines meet?</b>
-            <i>＋</i>
+            <i aria-hidden="true">＋</i>
           </summary>
 
           <p>
             Mechanical systems, computing, design, and enterprise are not competing identities. Their overlap may
             create room for more useful work.
           </p>
+
         </details>
 
         <details class="field-note" data-reveal>
+
           <summary>
             <span>NOTE / 003</span>
             <b>What counts as progress?</b>
-            <i>＋</i>
+            <i aria-hidden="true">＋</i>
           </summary>
 
           <p>
             Not every busy week moves the design forward. Progress should leave evidence: clearer understanding, a
             tested assumption, a working prototype, or a better decision.
           </p>
+
         </details>
 
       </div>
+
     </section>
 
     <!-- 07: NEXT BRICK -->
-    <section class="closing-section" id="next-brick">
+    <section class="closing-section" id="next-brick" aria-labelledby="closing-title">
 
       <div class="closing-grid" aria-hidden="true"></div>
 
@@ -725,7 +878,7 @@
         A NOTE TO MY FUTURE SELF
       </p>
 
-      <h2 data-word-reveal>
+      <h2 id="closing-title" data-word-reveal>
         I don't need the<br>
         whole blueprint.<br>
         <em>I need the next brick.</em>
@@ -739,20 +892,27 @@
         WHAT IS ONE THING WORTH MOVING FORWARD THIS WEEK?
       </label>
 
-      <textarea id="next-brick-input" rows="2" placeholder="Write one small, specific action..." data-reveal></textarea>
+      <textarea id="next-brick-input" rows="2" placeholder="Write one small, specific action..." data-reveal
+        aria-describedby="brick-feedback"></textarea>
 
       <button id="save-brick" class="save-button" type="button" data-reveal>
-        PIN THIS TO THE BLUEPRINT <span>↗</span>
+        PIN THIS TO THE BLUEPRINT <span aria-hidden="true">↗</span>
       </button>
 
-      <p id="brick-feedback" class="brick-feedback" aria-live="polite">
+      <p id="brick-feedback" class="brick-feedback" aria-live="polite" aria-atomic="true">
         Your note is kept in this browser on this device. It is not uploaded or shared.
       </p>
 
       <div class="pinned-note" id="pinned-note" hidden>
+
         <span>PINNED BRICK / CURRENT</span>
+
         <p id="pinned-note-text"></p>
-        <button id="clear-brick" type="button">CLEAR NOTE</button>
+
+        <button id="clear-brick" type="button">
+          CLEAR NOTE
+        </button>
+
       </div>
 
       <div class="closing-stamp">
@@ -765,14 +925,16 @@
   </main>
 
   <!-- GUIDED TOUR -->
-  <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title">
+  <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title" aria-describedby="guide-copy">
 
     <div class="guide-topline">
+
       <span>FIELD GUIDE / 005 MIN</span>
 
       <button type="button" id="close-guide" aria-label="Close guided tour">
         ×
       </button>
+
     </div>
 
     <p class="guide-kicker" id="guide-step">
@@ -787,11 +949,13 @@
       This is a working model, not a fixed prediction. Begin with the idea that connects the rest.
     </p>
 
-    <div class="guide-progress" aria-label="Guided tour progress">
+    <div class="guide-progress" role="progressbar" aria-label="Guided tour progress" aria-valuemin="1" aria-valuemax="5"
+      aria-valuenow="1" id="guide-progress">
       <span id="guide-progress-fill"></span>
     </div>
 
     <div class="guide-controls">
+
       <button type="button" id="guide-back" disabled>
         BACK
       </button>
@@ -799,6 +963,7 @@
       <button type="button" id="guide-next">
         NEXT STOP ↗
       </button>
+
     </div>
 
     <a class="guide-skip" href="#blueprint" id="guide-exit">
@@ -810,9 +975,16 @@
   <!-- FOOTER -->
   <footer>
 
-    <a class="brand" href="#top">
-      <span class="brand-mark"><i></i><i></i><i></i></span>
+    <a class="brand" href="#top" aria-label="Architecture of my future home">
+
+      <span class="brand-mark" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+
+      <img src="assets/images/architecture-mark.png" alt="" class="brand-logo" width="36" height="36">
+
       <span>FIELD NOTES <b>001</b></span>
+
     </a>
 
     <span>BUILT FROM CURIOSITY. REVISED THROUGH EXPERIENCE.</span>

@@ -8,6 +8,25 @@
 "use strict";
 
 /* -----------------------------------------
+   00. UTILITIES
+----------------------------------------- */
+
+const $ = (selector, root = document) =>
+  root.querySelector(selector);
+
+const $$ = (selector, root = document) =>
+  [...root.querySelectorAll(selector)];
+
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const safeFocus = element => {
+  if (element && typeof element.focus === "function") {
+    element.focus({ preventScroll: true });
+  }
+};
+
+/* -----------------------------------------
    01. BLUEPRINT LAYERS
 ----------------------------------------- */
 
@@ -45,11 +64,8 @@ const layerContent = {
   }
 };
 
-const layerButtons = [
-  ...document.querySelectorAll(".layer-button")
-];
-
-const layerDetail = document.querySelector(".layer-detail");
+const layerButtons = $$(".layer-button");
+const layerDetail = $(".layer-detail");
 
 function renderLayer(key, focus = false) {
   const data = layerContent[key];
@@ -64,12 +80,12 @@ function renderLayer(key, focus = false) {
     button.tabIndex = active ? 0 : -1;
   });
 
-  const index = document.querySelector("#detail-index");
-  const overline = document.querySelector("#detail-overline");
-  const title = document.querySelector("#detail-title");
-  const copy = document.querySelector("#detail-copy");
-  const tags = document.querySelector("#detail-tags");
-  const symbol = document.querySelector("#detail-symbol .symbol-core");
+  const index = $("#detail-index");
+  const overline = $("#detail-overline");
+  const title = $("#detail-title");
+  const copy = $("#detail-copy");
+  const tags = $("#detail-tags");
+  const symbol = $("#detail-symbol .symbol-core");
 
   if (index) index.textContent = data.index;
   if (overline) overline.textContent = data.overline;
@@ -94,9 +110,11 @@ function renderLayer(key, focus = false) {
   });
 
   if (focus) {
-    layerButtons
-      .find(button => button.dataset.layer === key)
-      ?.focus();
+    safeFocus(
+      layerButtons.find(
+        button => button.dataset.layer === key
+      )
+    );
   }
 }
 
@@ -108,22 +126,28 @@ layerButtons.forEach((button, index) => {
   button.addEventListener("keydown", event => {
     let next = index;
 
-    if (
-      event.key === "ArrowDown" ||
-      event.key === "ArrowRight"
-    ) {
-      next = (index + 1) % layerButtons.length;
-    } else if (
-      event.key === "ArrowUp" ||
-      event.key === "ArrowLeft"
-    ) {
-      next = (index - 1 + layerButtons.length) % layerButtons.length;
-    } else if (event.key === "Home") {
-      next = 0;
-    } else if (event.key === "End") {
-      next = layerButtons.length - 1;
-    } else {
-      return;
+    switch (event.key) {
+      case "ArrowDown":
+      case "ArrowRight":
+        next = (index + 1) % layerButtons.length;
+        break;
+
+      case "ArrowUp":
+      case "ArrowLeft":
+        next = (index - 1 + layerButtons.length) %
+          layerButtons.length;
+        break;
+
+      case "Home":
+        next = 0;
+        break;
+
+      case "End":
+        next = layerButtons.length - 1;
+        break;
+
+      default:
+        return;
     }
 
     event.preventDefault();
@@ -166,23 +190,14 @@ const systems = {
   ]
 };
 
-const systemNodes = [
-  ...document.querySelectorAll(".system-node")
-];
+const systemNodes = $$(".system-node");
+const systemReadoutLabel = $("#system-readout-label");
+const systemReadoutCopy = $("#system-readout-copy");
+const systemReadout = $(".system-readout");
 
-const systemReadoutLabel = document.querySelector(
-  "#system-readout-label"
-);
+function selectSystem(button, focus = false) {
+  if (!button) return;
 
-const systemReadoutCopy = document.querySelector(
-  "#system-readout-copy"
-);
-
-const systemReadout = document.querySelector(
-  ".system-readout"
-);
-
-function selectSystem(button) {
   const data = systems[button.dataset.system];
 
   if (!data) return;
@@ -207,9 +222,11 @@ function selectSystem(button) {
   requestAnimationFrame(() => {
     systemReadout?.classList.add("is-updating");
   });
+
+  if (focus) safeFocus(button);
 }
 
-systemNodes.forEach(button => {
+systemNodes.forEach((button, index) => {
   button.setAttribute(
     "aria-pressed",
     String(button.classList.contains("selected"))
@@ -217,6 +234,30 @@ systemNodes.forEach(button => {
 
   button.addEventListener("click", () => {
     selectSystem(button);
+  });
+
+  button.addEventListener("keydown", event => {
+    let next = index;
+
+    if (event.key === "ArrowRight" ||
+        event.key === "ArrowDown") {
+      next = (index + 1) % systemNodes.length;
+    } else if (
+      event.key === "ArrowLeft" ||
+      event.key === "ArrowUp"
+    ) {
+      next = (index - 1 + systemNodes.length) %
+        systemNodes.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = systemNodes.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    selectSystem(systemNodes[next], true);
   });
 });
 
@@ -235,25 +276,38 @@ const allocation = {
 const allocationNames = Object.keys(allocation);
 const tokenTotal = 10;
 
-const allocationResult = document.querySelector(
-  ".allocation-result"
-);
+const allocationResult = $(".allocation-result");
 
-function describeAllocation() {
-  const total = allocationNames.reduce(
+function getAllocationTotal() {
+  return allocationNames.reduce(
     (sum, key) => sum + allocation[key],
     0
   );
+}
 
-  const totalElement = document.querySelector("#token-total");
+function chooseDonor(target) {
+  return allocationNames
+    .filter(key => key !== target && allocation[key] > 0)
+    .sort((a, b) => allocation[b] - allocation[a])[0];
+}
+
+function chooseReceiver(target) {
+  return allocationNames
+    .filter(key => key !== target)
+    .sort((a, b) => allocation[a] - allocation[b])[0];
+}
+
+function describeAllocation() {
+  const total = getAllocationTotal();
+  const totalElement = $("#token-total");
 
   if (totalElement) {
     totalElement.textContent = total;
   }
 
   allocationNames.forEach(key => {
-    const valueElement = document.querySelector(`#${key}-value`);
-    const meterElement = document.querySelector(`#meter-${key}`);
+    const valueElement = $(`#${key}-value`);
+    const meterElement = $(`#meter-${key}`);
 
     if (valueElement) {
       valueElement.textContent = allocation[key];
@@ -265,7 +319,7 @@ function describeAllocation() {
     }
   });
 
-  document.querySelectorAll(".stepper button").forEach(button => {
+  $$(".stepper button").forEach(button => {
     const target = button.dataset.target;
     const change = Number(button.dataset.change);
 
@@ -317,9 +371,9 @@ function describeAllocation() {
     copy = "Your week is spread across multiple priorities. Ask whether each one is moving something forward or simply keeping you busy.";
   }
 
-  const resultLabel = document.querySelector("#result-label");
-  const resultTitle = document.querySelector("#result-title");
-  const resultCopy = document.querySelector("#result-copy");
+  const resultLabel = $("#result-label");
+  const resultTitle = $("#result-title");
+  const resultCopy = $("#result-copy");
 
   if (resultLabel) resultLabel.textContent = label;
   if (resultTitle) resultTitle.textContent = title;
@@ -340,9 +394,7 @@ function changeAllocation(button) {
   if (change !== 1 && change !== -1) return;
 
   if (change > 0) {
-    const donor = allocationNames.find(
-      key => key !== target && allocation[key] > 0
-    );
+    const donor = chooseDonor(target);
 
     if (!donor) return;
 
@@ -352,18 +404,24 @@ function changeAllocation(button) {
   } else {
     if (allocation[target] <= 0) return;
 
-    const receiver = allocationNames.find(
-      key => key !== target
-    );
+    const receiver = chooseReceiver(target);
+
+    if (!receiver) return;
 
     allocation[target]--;
     allocation[receiver]++;
   }
 
+  // Safety invariant: never allow the total to drift.
+  if (getAllocationTotal() !== tokenTotal) {
+    console.error("Decision Engine token total changed unexpectedly.");
+    return;
+  }
+
   describeAllocation();
 }
 
-document.querySelectorAll(".stepper button").forEach(button => {
+$$(".stepper button").forEach(button => {
   button.addEventListener("click", () => {
     changeAllocation(button);
   });
@@ -375,14 +433,14 @@ describeAllocation();
    04. TIMELINE EXPANSION
 ----------------------------------------- */
 
-document.querySelectorAll(".timeline-toggle").forEach(button => {
+$$(".timeline-toggle").forEach(button => {
+  const panel = button.nextElementSibling;
+
+  if (!panel || !panel.classList.contains("timeline-detail")) {
+    return;
+  }
+
   button.addEventListener("click", () => {
-    const panel = button.nextElementSibling;
-
-    if (!panel || !panel.classList.contains("timeline-detail")) {
-      return;
-    }
-
     const opening = panel.hidden;
 
     panel.hidden = !opening;
@@ -398,9 +456,18 @@ document.querySelectorAll(".timeline-toggle").forEach(button => {
       icon.textContent = opening ? "−" : "＋";
     }
 
-    button.firstChild.textContent = opening
+    const label = opening
       ? "CLOSE FIELD NOTE "
       : "OPEN FIELD NOTE ";
+
+    // Preserve the icon element while updating the label.
+    const textNode = [...button.childNodes].find(
+      node => node.nodeType === Node.TEXT_NODE
+    );
+
+    if (textNode) {
+      textNode.textContent = label;
+    }
   });
 });
 
@@ -409,12 +476,12 @@ document.querySelectorAll(".timeline-toggle").forEach(button => {
    LOCAL BROWSER STORAGE
 ----------------------------------------- */
 
-const saveButton = document.querySelector("#save-brick");
-const noteInput = document.querySelector("#next-brick");
-const feedback = document.querySelector("#brick-feedback");
-const pinnedNote = document.querySelector("#pinned-note");
-const pinnedNoteText = document.querySelector("#pinned-note-text");
-const clearBrick = document.querySelector("#clear-brick");
+const saveButton = $("#save-brick");
+const noteInput = $("#next-brick");
+const feedback = $("#brick-feedback");
+const pinnedNote = $("#pinned-note");
+const pinnedNoteText = $("#pinned-note-text");
+const clearBrick = $("#clear-brick");
 
 const BRICK_KEY = "field-notes-001-next-brick";
 
@@ -429,22 +496,42 @@ function showPinnedBrick(note) {
   }
 }
 
-try {
-  const saved = localStorage.getItem(BRICK_KEY);
+function storageAvailable() {
+  try {
+    const testKey = "__field_notes_storage_test__";
 
-  if (saved) {
-    showPinnedBrick(saved);
+    localStorage.setItem(testKey, "1");
+    localStorage.removeItem(testKey);
 
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const canUseStorage = storageAvailable();
+
+if (canUseStorage) {
+  try {
+    const saved = localStorage.getItem(BRICK_KEY);
+
+    if (saved) {
+      showPinnedBrick(saved);
+
+      if (feedback) {
+        feedback.textContent =
+          "Your current brick is saved in this browser on this device. It is not uploaded or shared.";
+      }
+    }
+  } catch {
     if (feedback) {
       feedback.textContent =
-        "Your current brick is saved in this browser on this device. It is not uploaded or shared.";
+        "Your browser could not restore the saved note.";
     }
   }
-} catch (error) {
-  if (feedback) {
-    feedback.textContent =
-      "This browser session does not allow local saving. Your note can still be used while this page stays open.";
-  }
+} else if (feedback) {
+  feedback.textContent =
+    "Local saving is unavailable in this browser. Your note can still be used while this page stays open.";
 }
 
 saveButton?.addEventListener("click", () => {
@@ -457,6 +544,14 @@ saveButton?.addEventListener("click", () => {
       "Add one small, specific action first. The next brick should be buildable.";
 
     noteInput.focus();
+    return;
+  }
+
+  if (!canUseStorage) {
+    feedback.textContent =
+      "The browser cannot save this note permanently. It remains in the text field for this session.";
+
+    showPinnedBrick(note);
     return;
   }
 
@@ -474,17 +569,19 @@ saveButton?.addEventListener("click", () => {
       saveButton.classList.remove("saved");
     }, 900);
 
-  } catch (error) {
+  } catch {
     feedback.textContent =
       "The browser could not save this note. It remains in the text field for this session.";
   }
 });
 
 clearBrick?.addEventListener("click", () => {
-  try {
-    localStorage.removeItem(BRICK_KEY);
-  } catch (error) {
-    // Browser storage may be blocked.
+  if (canUseStorage) {
+    try {
+      localStorage.removeItem(BRICK_KEY);
+    } catch {
+      // The visible note is still cleared for this session.
+    }
   }
 
   showPinnedBrick("");
@@ -493,13 +590,16 @@ clearBrick?.addEventListener("click", () => {
     feedback.textContent =
       "The pinned note has been cleared from this browser.";
   }
+
+  safeFocus(noteInput);
 });
 
 /* -----------------------------------------
    06. FIVE-STOP GUIDED EXPLORATION
 ----------------------------------------- */
 
-const guide = document.querySelector("#guide-dialog");
+const guide = $("#guide-dialog");
+const startGuideButton = $("#start-guide");
 
 const guideStops = [
   {
@@ -534,18 +634,45 @@ const guideStops = [
 ];
 
 let guideIndex = 0;
+let guideReturnFocus = null;
+
+function highlightGuideTarget(selector) {
+  const targets = $$(".guide-target-highlight");
+
+  targets.forEach(target => {
+    target.classList.remove("guide-target-highlight");
+  });
+
+  const target = $(selector);
+
+  if (!target) return;
+
+  target.classList.add("guide-target-highlight");
+
+  if (!prefersReducedMotion()) {
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  } else {
+    target.scrollIntoView({
+      behavior: "auto",
+      block: "center"
+    });
+  }
+}
 
 function renderGuideStop() {
   if (!guide) return;
 
   const stop = guideStops[guideIndex];
 
-  const step = document.querySelector("#guide-step");
-  const title = document.querySelector("#guide-title");
-  const copy = document.querySelector("#guide-copy");
-  const progress = document.querySelector("#guide-progress-fill");
-  const back = document.querySelector("#guide-back");
-  const next = document.querySelector("#guide-next");
+  const step = $("#guide-step");
+  const title = $("#guide-title");
+  const copy = $("#guide-copy");
+  const progress = $("#guide-progress-fill");
+  const back = $("#guide-back");
+  const next = $("#guide-next");
 
   if (step) {
     step.textContent = `STOP 0${guideIndex + 1} / 05`;
@@ -569,42 +696,53 @@ function renderGuideStop() {
         ? "FINISH TOUR ↗"
         : "NEXT STOP ↗";
   }
+
+  highlightGuideTarget(stop.target);
 }
 
 function openGuide() {
   if (!guide) return;
 
+  guideReturnFocus = document.activeElement;
   guideIndex = 0;
+
   renderGuideStop();
 
   if (typeof guide.showModal === "function") {
-    guide.showModal();
+    if (!guide.open) guide.showModal();
   } else {
     guide.setAttribute("open", "");
   }
+
+  safeFocus($("#guide-next"));
 }
 
 function closeGuide() {
   if (!guide) return;
+
+  $$(".guide-target-highlight").forEach(target => {
+    target.classList.remove("guide-target-highlight");
+  });
 
   if (typeof guide.close === "function" && guide.open) {
     guide.close();
   } else {
     guide.removeAttribute("open");
   }
+
+  if (guideReturnFocus) {
+    safeFocus(guideReturnFocus);
+  }
 }
 
-document.querySelector("#start-guide")?.addEventListener(
-  "click",
-  openGuide
-);
+startGuideButton?.addEventListener("click", openGuide);
 
-document.querySelector("#close-guide")?.addEventListener(
+$("#close-guide")?.addEventListener(
   "click",
   closeGuide
 );
 
-document.querySelector("#guide-back")?.addEventListener(
+$("#guide-back")?.addEventListener(
   "click",
   () => {
     guideIndex = Math.max(0, guideIndex - 1);
@@ -612,12 +750,12 @@ document.querySelector("#guide-back")?.addEventListener(
   }
 );
 
-document.querySelector("#guide-next")?.addEventListener(
+$("#guide-next")?.addEventListener(
   "click",
   () => {
     if (guideIndex === guideStops.length - 1) {
       closeGuide();
-      document.querySelector("#next-brick")?.focus();
+      safeFocus($("#next-brick"));
       return;
     }
 
@@ -626,15 +764,23 @@ document.querySelector("#guide-next")?.addEventListener(
   }
 );
 
-document.querySelector("#guide-exit")?.addEventListener(
+$("#guide-exit")?.addEventListener(
   "click",
-  closeGuide
+  () => {
+    closeGuide();
+  }
 );
 
 guide?.addEventListener("click", event => {
   if (event.target === guide) {
     closeGuide();
   }
+});
+
+guide?.addEventListener("close", () => {
+  $$(".guide-target-highlight").forEach(target => {
+    target.classList.remove("guide-target-highlight");
+  });
 });
 
 /* -----------------------------------------
@@ -689,43 +835,36 @@ function splitHeadingIntoWords(element) {
 }
 
 function prepareWordAnimations() {
-  document.querySelectorAll("[data-word-reveal]").forEach(
-    heading => {
-      splitHeadingIntoWords(heading);
+  $$("[data-word-reveal]").forEach(heading => {
+    splitHeadingIntoWords(heading);
 
-      heading.querySelectorAll(".word-inner").forEach(
-        (word, index) => {
-          word.style.setProperty(
-            "--word-delay",
-            `${Math.min(index * 55, 550)}ms`
-          );
-        }
-      );
-    }
-  );
+    $$(".word-inner", heading).forEach(
+      (word, index) => {
+        word.style.setProperty(
+          "--word-delay",
+          `${Math.min(index * 55, 550)}ms`
+        );
+      }
+    );
+  });
 }
 
 /* -----------------------------------------
    08. REPLAYABLE SECTION REVEALS
 ----------------------------------------- */
 
+let revealObserver = null;
+
 function initialiseScrollReveals() {
   const revealElements = new Set([
-    ...document.querySelectorAll(
-      "[data-reveal], [data-word-reveal]"
-    ),
-
-    ...document.querySelectorAll(
+    ...$$("[data-reveal], [data-word-reveal]"),
+    ...$$(
       ".architecture-layout, .systems-map, .decision-console, .closing-section, .field-note"
     )
   ]);
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
   if (
-    reducedMotion ||
+    prefersReducedMotion() ||
     !("IntersectionObserver" in window)
   ) {
     revealElements.forEach(element => {
@@ -739,7 +878,7 @@ function initialiseScrollReveals() {
     return;
   }
 
-  const observer = new IntersectionObserver(
+  revealObserver = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
         const element = entry.target;
@@ -775,7 +914,7 @@ function initialiseScrollReveals() {
       `${Math.min(index * 85, 350)}ms`
     );
 
-    observer.observe(element);
+    revealObserver.observe(element);
   });
 }
 
@@ -784,15 +923,13 @@ function initialiseScrollReveals() {
 ----------------------------------------- */
 
 function initialiseHeroDepth() {
-  const heroVisual = document.querySelector("[data-parallax]");
-  const hero = document.querySelector(".hero");
+  const heroVisual = $("[data-parallax]");
+  const hero = $(".hero");
 
   if (
     !heroVisual ||
     !hero ||
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
+    prefersReducedMotion()
   ) {
     return;
   }
@@ -833,34 +970,76 @@ function initialiseHeroDepth() {
 }
 
 /* -----------------------------------------
-   10. INITIALISE EXPERIENCE
+   10. FIELD NOTE DETAILS
+----------------------------------------- */
+
+function initialiseFieldNotes() {
+  $$(".field-note").forEach(note => {
+    if (!(note instanceof HTMLDetailsElement)) return;
+
+    note.addEventListener("toggle", () => {
+      note.classList.toggle("is-open", note.open);
+    });
+  });
+}
+
+/* -----------------------------------------
+   11. INITIALISE EXPERIENCE
 ----------------------------------------- */
 
 function initialiseExperience() {
   prepareWordAnimations();
 
+  // Add this only after the script has loaded.
   document.body.classList.add("motion-ready");
 
   initialiseScrollReveals();
   initialiseHeroDepth();
+  initialiseFieldNotes();
 
-  layerButtons.forEach(button => {
-    const active = button.classList.contains("active");
+  // Ensure the initial blueprint tab has correct semantics.
+  const activeLayer = layerButtons.find(
+    button => button.classList.contains("active")
+  );
 
-    button.setAttribute(
-      "aria-selected",
-      String(active)
-    );
+  if (activeLayer) {
+    layerButtons.forEach(button => {
+      const active = button === activeLayer;
 
-    button.tabIndex = active ? 0 : -1;
-  });
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+  }
 
+  // Ensure the initial system selection has correct semantics.
   systemNodes.forEach(node => {
     node.setAttribute(
       "aria-pressed",
       String(node.classList.contains("selected"))
     );
   });
+
+  // Ensure the initial timeline state is accurate.
+  $$(".timeline-toggle").forEach(button => {
+    const panel = button.nextElementSibling;
+
+    if (!panel?.classList.contains("timeline-detail")) {
+      return;
+    }
+
+    button.setAttribute(
+      "aria-expanded",
+      String(!panel.hidden)
+    );
+  });
 }
 
-initialiseExperience();
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initialiseExperience,
+    { once: true }
+  );
+} else {
+  initialiseExperience();
+}

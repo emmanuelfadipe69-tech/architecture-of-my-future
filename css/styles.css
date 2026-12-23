@@ -171,22 +171,12 @@ svg {
     font-weight: 400;
 }
 
-.brand-mark {
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    transform: rotate(30deg);
-}
-
-.brand-mark i {
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
     display: block;
-    width: 5px;
-    height: 18px;
-    border: 1px solid var(--mint);
-    transform: skewY(-25deg);
+    flex-shrink: 0;
 }
 
 .brand-mark i:nth-child(2) {
@@ -2168,6 +2158,11 @@ footer a {
         font-size: 9px;
     }
 
+    .brand-logo {
+            width: 32px;
+            height: 32px;
+    }
+
     .guide-trigger {
         padding: 8px 9px;
         font-size: 8px;
@@ -2494,5 +2489,55 @@ footer a {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+.guide-target-highlight {
+    position: relative;
+    z-index: 2;
+    outline: 1px solid var(--mint);
+    outline-offset: 8px;
+    transition: outline-color 0.3s ease;
+}
+
+/* =========================================
+   POSSIBILITY ENGINE — ANIMATION RESTORE
+========================================= */
+
+.hero-visual .orbit-a {
+    animation: orbit-drift 22s linear infinite;
+    animation-play-state: running;
+    transform-origin: center;
+}
+
+.hero-visual .orbit-b {
+    animation: orbit-drift-reverse 28s linear infinite;
+    animation-play-state: running;
+    transform-origin: center;
+}
+
+.hero-visual .wire-cube {
+    animation: cube-breathe 7s ease-in-out infinite;
+    animation-play-state: running;
+}
+
+/* Explicit full rotations */
+@keyframes orbit-drift {
+    from {
+        transform: translate(-50%, -50%) rotate(-32deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(328deg);
+    }
+}
+
+@keyframes orbit-drift-reverse {
+    from {
+        transform: translate(-50%, -50%) rotate(42deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(402deg);
     }
 }

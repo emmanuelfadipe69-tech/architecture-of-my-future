@@ -37,7 +37,7 @@ I want to understand how the different parts of my ambitions fit together:
 - **The company:** The kind of organisation I eventually want to build and the problems I want to work on.
 - **The creations:** The products, technologies, systems, and ideas I want to turn into reality.
 - **The knowledge:** The engineering, computing, business, financial, and other knowledge I need to develop.
-- **The strategy:** How I can turn all these ambitions into practical decisions, learning, experiments, and opportunities.
+- **The strategy:** How I can turn these ambitions into practical decisions, learning, experiments, and opportunities.
 
 These aren't separate ambitions to me. They are connected parts of a much larger picture.
 
@@ -63,13 +63,15 @@ I don't want to limit my thinking to one discipline.
 
 Engineering, computing, entrepreneurship, and problem-solving are areas I see as potentially reinforcing one another. I want to develop the ability to understand problems, design solutions, build things, and eventually turn valuable ideas into real products and systems.
 
-### 04. Proof of work
+### 04. Proof of Work
 
 Ideas are important to me, but I don't want to remain someone who only talks about what they might create.
 
 I want to build, experiment, test, fail, improve, and produce things that exist beyond my imagination.
 
 Projects and prototypes are part of that process. They help me discover what I actually understand and what I still need to learn.
+
+The blueprint layers can be selected individually, allowing visitors to examine each part of the model and how it contributes to the larger structure.
 
 ## The systems
 
@@ -85,7 +87,9 @@ The systems section explores these relationships through five connected areas:
 - Enterprise
 - Impact
 
-I don't see these as five isolated boxes. I see them as parts of a larger system that can influence one another.
+Rather than treating these as isolated categories, the interactive systems map allows visitors to select different nodes and examine their individual roles and relationships.
+
+The connections are part of the idea: progress in one area can influence what becomes possible in another.
 
 ## The decisions
 
@@ -95,12 +99,16 @@ There are more things I want to learn, build, explore, and experience than I can
 
 Time and attention are limited. Choosing to concentrate on one thing means accepting that something else may receive less attention.
 
-The attention allocation experiment represents this through ten tokens distributed across four areas:
+The Decision Engine represents this through ten tokens distributed across four areas:
 
 - Learning
 - Building
 - Exploring
 - Rest
+
+Visitors can adjust the allocation and observe how the resulting balance changes.
+
+The total always remains ten. Increasing one priority means that attention must be transferred from another.
 
 The point isn't to discover a mathematically perfect allocation. It is to make the consequences of prioritisation visible.
 
@@ -112,9 +120,27 @@ I think about my future across different time horizons.
 
 Some things require attention now. Others need years of preparation. Some ambitions may take longer than I currently understand.
 
-The timeline represents this longer perspective. It is not a promise that everything will happen according to schedule. It is a reminder that the things I want to accomplish need to be considered in relation to time, preparation, and changing circumstances.
+The timeline divides this perspective into three stages:
+
+- **Now:** The foundations and immediate actions that deserve attention.
+- **Next:** The capabilities, experiences, and opportunities that can build on those foundations.
+- **Later:** The larger ambitions that may become possible through sustained development.
+
+Each stage can be expanded to explore its associated questions and considerations.
+
+It is not a promise that everything will happen according to schedule. It is a reminder that the things I want to accomplish need to be considered in relation to time, preparation, and changing circumstances.
 
 I want to plan far ahead without becoming so attached to a plan that I cannot adapt.
+
+## Field notes
+
+The Field Notes section explores some of the questions behind the entire project.
+
+It considers what is worth building, how different disciplines should meet, and what meaningful progress actually looks like.
+
+These are not intended to be final answers.
+
+They are questions worth returning to as my understanding develops.
 
 ## The next brick
 
@@ -128,7 +154,21 @@ The next brick represents the immediate action that contributes to the larger st
 
 It could be learning something, finishing a project, testing an idea, making a decision, or correcting something that isn't working.
 
+Visitors can write down an action and pin it locally in their browser. The note can be revisited or cleared later.
+
+It is not uploaded to a server or shared with anyone.
+
 The future may be the bigger picture, but the next brick is what I can actually work on.
+
+## The guided tour
+
+For visitors who would prefer an introduction before exploring independently, the website includes a guided tour.
+
+The tour walks through the major parts of the experience, explaining what each section represents and how the different pieces connect.
+
+Visitors can move forward, go back, or leave the tour whenever they want.
+
+The tour is an introduction, not a replacement for exploring the individual components.
 
 ## How the experience works
 
@@ -136,13 +176,16 @@ I wanted the website to be something visitors could explore rather than simply r
 
 The experience includes:
 
-- **Interactive blueprint layers:** Select Vision, Foundations, Capabilities, and Proof of Work to explore different parts of the model.
-- **Connected systems:** Select different nodes to examine the relationship between engineering, computing, enterprise, and impact.
-- **Attention allocation:** Distribute ten tokens across different priorities and observe how the balance changes.
-- **Time horizon:** Explore a longer-term view of development.
-- **Next brick:** End with a reminder to identify one immediate action.
+- **Interactive blueprint layers:** Select the four layers to examine different parts of the model.
+- **Connected systems map:** Select five connected nodes to explore engineering, computing, enterprise, impact, and the central direction.
+- **Decision Engine:** Distribute ten tokens across four priorities and observe how the balance changes.
+- **Expandable timeline:** Explore the Now, Next, and Later stages.
+- **Field Notes:** Expand individual reflections and questions.
+- **Next Brick:** Write, save, restore, and clear a personal next action locally.
+- **Guided Tour:** Follow an introduction through the main sections of the experience.
+- **Scroll-based exploration:** Move through the website as its sections and visual elements reveal themselves.
 
-The interactions are deliberately simple. The purpose is to make the underlying ideas easier to explore.
+The interactions are deliberately connected to the ideas they represent. They are not included simply to make the interface look interactive.
 
 ## Design language
 
@@ -154,11 +197,12 @@ A structure needs more than an attractive exterior. It needs foundations, connec
 
 The interface uses:
 
-- Blueprint-inspired visual elements.
+- Blueprint-inspired visual elements and geometric structures.
 - Layered information and interactive components.
-- Motion to give different sections their own sense of progression.
-- A restrained technical aesthetic.
+- Motion and transitions to give different sections their own sense of progression.
+- A restrained technical aesthetic with carefully used accent colours.
 - Responsive layouts for different screen sizes.
+- Reduced-motion support for visitors who prefer less animation.
 
 The design is meant to feel like an evolving set of field notes: something being examined, organised, and developed.
 
@@ -166,27 +210,31 @@ The design is meant to feel like an evolving set of field notes: something being
 
 The project is built using standard web technologies.
 
-| Technology | Purpose |
-|---|---|
-| HTML | Structure and content |
-| CSS | Visual design, responsive layouts, and animations |
-| JavaScript | Interactions, state changes, and simulations |
+| Technology | Purpose                                                  |
+| ---------- | -------------------------------------------------------- |
+| HTML5      | Structure, content, and semantic elements                |
+| CSS3       | Visual design, responsive layouts, and animations        |
+| JavaScript | Interactions, state changes, navigation, and simulations |
 
 ### Project structure
 
 ```text
-project/
+architecture-of-my-future/
 │
 ├── index.html
 │
 ├── css/
 │   └── styles.css
 │
-└── js/
-    └── app.js
+├── js/
+│   └── app.js
+│
+└── README.md
 ```
 
-The website is a static project. Its current interactions run in the browser without requiring a backend, database, account system, or build process.
+The website is a static project. Its interactions are designed to run directly in the browser without requiring a backend, database, account system, or build process.
+
+The Next Brick feature uses browser-local storage so that a saved note can remain available on the same browser and device.
 
 ## Running locally
 
@@ -214,14 +262,16 @@ I want the structure to evolve as I do.
 
 ## A note on development
 
-This project was developed with AI assistance. I use AI as part of the process of exploring ideas and developing implementations, but the project should be judged by the concept, the decisions made during development, the code, and the actual functionality.
+This project was developed with AI assistance. I use AI as part of the process of exploring ideas, reviewing implementations, and developing the website.
 
-The abstract blueprint artwork is constructed using HTML and CSS. No AI-generated images or audio are used.
+However, the project is not simply an exercise in generating code. The concept, the structure of the experience, the decisions behind its interactions, and the intended relationship between its different sections are central to what I wanted to build.
+
+The implementation uses HTML, CSS, and JavaScript. The abstract blueprint artwork is constructed using HTML and CSS. No AI-generated images or audio are used.
 
 ---
 
-*Field Notes 001*
+_Field Notes 001_
 
 **I don't know every detail of the future I want to build. But I know I want to be intentional about building it.**
 
-*This is my attempt to start putting that future into structure.*
+_This is my attempt to start putting that future into structure._
